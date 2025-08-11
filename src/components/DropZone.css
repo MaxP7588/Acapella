@@ -1,0 +1,180 @@
+/* DropZone Styles */
+.dropzone { 
+  background: var(--color-bg-tertiary); 
+  border: 0.125rem dashed var(--color-border-light); /* 2px */
+  border-radius: var(--border-radius-xl); 
+  margin: var(--spacing-lg); 
+  padding: var(--spacing-lg); 
+  text-align: center; 
+  color: var(--color-text-secondary);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Scroll personalizado para DropZone */
+.dropzone::-webkit-scrollbar {
+  width: 0.5rem; /* 8px */
+}
+
+.dropzone::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+  border-radius: var(--border-radius-sm);
+}
+
+.dropzone::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: background 0.2s ease;
+}
+
+.dropzone::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+.dropzone:hover { 
+  background: rgba(14,165,233,0.03); 
+  border-color: var(--color-accent);
+  transform: translateY(-0.125rem); /* -2px */
+}
+
+.dropzone.drag-valid { 
+  border-color: var(--color-success); 
+  background: rgba(16,185,129,0.1); 
+  transform: scale(1.02);
+  box-shadow: 0 0.5rem 1rem rgba(16, 185, 129, 0.2);
+}
+
+.dropzone.drag-invalid { 
+  border-color: var(--color-error); 
+  background: rgba(239,68,68,0.1); 
+  transform: scale(0.98);
+  box-shadow: 0 0.5rem 1rem rgba(239, 68, 68, 0.2);
+}
+
+.track-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); /* 280px */
+  gap: var(--spacing-md); 
+  width: 100%;
+  padding-bottom: var(--spacing-md);
+  min-height: min-content;
+}
+
+.add-track-card {
+  border: 0.125rem dashed var(--color-accent); /* 2px */
+  border-radius: var(--border-radius-xl);
+  min-height: 12.5rem; /* 200px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(14,165,233,0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transform: scale(1);
+}
+
+.add-track-card:hover {
+  background: rgba(14,165,233,0.1);
+  border-color: var(--color-accent);
+  transform: translateY(-0.25rem) scale(1.02); /* -4px */
+  box-shadow: 0 0.5rem 1rem rgba(14, 165, 233, 0.2);
+}
+
+.add-track-card:active {
+  transform: translateY(-0.125rem) scale(0.98); /* -2px */
+}
+
+.add-content {
+  text-align: center;
+  color: var(--color-accent);
+  transition: transform 0.2s ease;
+}
+
+.add-track-card:hover .add-content {
+  transform: scale(1.05);
+}
+
+.add-content .plus {
+  font-size: var(--font-size-xl);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  transition: transform 0.2s ease;
+}
+
+.add-track-card:hover .plus {
+  transform: rotate(90deg);
+}
+
+.add-text {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.supported-formats {
+  font-size: var(--font-size-xs);
+  opacity: 0.7;
+}
+
+.track { 
+  border: 0.0625rem solid var(--color-border-darker); /* 1px */
+  border-radius: var(--border-radius-lg); 
+  padding: var(--spacing-md); 
+  background: var(--color-bg-tertiary); 
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1);
+}
+
+.track:hover {
+  transform: translateY(-0.125rem) scale(1.01); /* -2px */
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  border-color: var(--color-accent);
+}
+
+.track .meta { 
+  display: flex; 
+  gap: var(--spacing-sm); 
+  align-items: center; 
+}
+
+.badge { 
+  background: var(--color-accent); 
+  color: var(--color-accent-text); 
+  border-radius: var(--border-radius-sm); 
+  padding: 0.125rem var(--spacing-sm); /* 2px */
+  font-size: var(--font-size-xs); 
+}
+
+.player { 
+  margin: var(--spacing-sm) 0; 
+}
+
+.controls { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: var(--spacing-md); 
+  align-items: center; 
+}
+
+.file-input { 
+  position: absolute; 
+  inset: 0; 
+  opacity: 0; 
+  cursor: pointer; 
+}
+
+.toolbar { 
+  display: flex; 
+  gap: var(--spacing-md); 
+  align-items: center; 
+  padding: var(--spacing-md) 0 0 0; 
+  border-top: 0.0625rem solid var(--color-border-darker); /* 1px */
+  flex-shrink: 0;
+}
